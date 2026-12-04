@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Special Birthday Surprise</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="backgroundMusic" loop>
+        <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MUSIC BUTTON -->
+    <button id="musicToggle" class="music-button">
+        ♫ Play Music
+    </button>
+
+
+    <!-- =================================
+         PAGE 1: WELCOME
+    ================================== -->
+
+    <section id="welcomeSection" class="page welcome-section">
+
+        <div class="welcome-content">
+
+            <p class="subtitle">
+                A LITTLE SURPRISE FOR SOMEONE SPECIAL
+            </p>
+
+            <div class="gold-line"></div>
+
+            <h1>
+                Happy Birthday,
+                <span class="recipient-name">Lunar</span>
+            </h1>
+
+            <p class="welcome-message">
+                Today is all about you.
+                I have prepared something special,
+                just for you.
+            </p>
+
+            <p class="small-message">
+                Are you ready to discover your surprise?
+            </p>
+
+            <button id="startButton" class="start-button">
+                Start <span>→</span>
+            </button>
+
+            <p class="footer-text">
+                MADE BY ASTERIA ♡
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         PAGE 2: QUIZ
+    ================================== -->
+
+    <section id="quizSection" class="page quiz-section" hidden>
+
+        <div class="quiz-content">
+
+            <p class="subtitle">
+                A LITTLE GAME FOR YOU
+            </p>
+
+            <div class="gold-line"></div>
+
+            <h2>How Well Do You Know Us?</h2>
+
+            <p class="quiz-description">
+                Five little questions, just for you.
+                Let's see how well you know us.
+            </p>
+
+            <!-- QUIZ CARD -->
+            <div class="quiz-card" id="quizCard">
+
+                <p class="question-number" id="questionNumber">
+                    QUESTION 1 OF 5
+                </p>
+
+                <h3 id="questionText"></h3>
+
+                <!-- ANSWER OPTIONS -->
+                <div id="answerOptions" class="answer-options"></div>
+
+                <!-- FEEDBACK -->
+                <div id="answerFeedback" class="answer-feedback" hidden></div>
+
+                <!-- CHECK ANSWER -->
+                <button id="checkAnswerButton" class="start-button">
+                    Check Answer
+                </button>
+
+                <!-- NEXT QUESTION -->
+                <button id="nextQuestionButton" class="start-button" hidden>
+                    Next Question →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         PAGE 3: QUIZ RESULT
+    ================================== -->
+
+    <section id="resultSection" class="page result-section" hidden>
+
+        <div class="result-card">
+
+            <p class="subtitle">
+                QUIZ COMPLETED
+            </p>
+
+            <div class="gold-line"></div>
+
+            <h2>You've Made It!</h2>
+
+            <p id="finalScore" class="final-score">
+                You got 0 out of 5 questions correct! ♡
+            </p>
+
+            <p class="result-message">
+                Thank you for playing this little game. ♡
+            </p>
+
+            <!-- TWO BUTTONS -->
+            <div class="result-buttons">
+
+                <button id="playAgainButton" class="secondary-button">
+                    ↻ Play Again
+                </button>
+
+                <button id="nextPageButton" class="start-button">
+                    Next →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         PAGE 4: MYSTERY GIFT BOXES
+    ================================== -->
+
+    <section id="giftSection" class="page gift-section" hidden>
+
+        <div class="gift-content">
+
+            <p class="subtitle">
+                SOMETHING SPECIAL FOR YOU
+            </p>
+
+            <div class="gold-line"></div>
+
+            <h2>Your Birthday Surprises</h2>
+
+            <p class="gift-description">
+                Three little boxes, three different surprises.
+                Choose one and discover what's inside.
+            </p>
+
+            <!-- MYSTERY BOXES -->
+            <div class="gift-grid">
+
+                <button class="gift-box" data-gift="0">
+
+                    <span class="box-number">01</span>
+
+                    <span class="gift-icon">🎁</span>
+
+                    <span class="gift-label">Mystery Box</span>
+
+                    <span class="gift-hint">Tap to reveal</span>
+
+                </button>
+
+
+                <button class="gift-box" data-gift="1">
+
+                    <span class="box-number">02</span>
+
+                    <span class="gift-icon">🎁</span>
+
+                    <span class="gift-label">Mystery Box</span>
+
+                    <span class="gift-hint">Tap to reveal</span>
+
+                </button>
+
+
+                <button class="gift-box" data-gift="2">
+
+                    <span class="box-number">03</span>
+
+                    <span class="gift-icon">🎁</span>
+
+                    <span class="gift-label">Mystery Box</span>
+
+                    <span class="gift-hint">Tap to reveal</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- GIFT REVEAL AREA -->
+           
+<!-- GIFT REVEAL AREA -->
+<div id="giftReveal" class="gift-reveal" hidden>
+
+    <p class="subtitle">A LITTLE GIFT FOR YOU</p>
+
+    <h3 id="giftTitle"></h3>
+
+    <div class="gold-line"></div>
+
+    <p id="giftDescription"></p>
+
+
+    <!-- SPOTIFY PLAYLIST: MYSTERY BOX 2 -->
+    <div id="spotifyPlaylist" class="playlist-section" hidden>
+
+
+        <div class="spotify-container">
+
+            <iframe 
+            data-testid="embed-iframe" style="border-radius:12px" 
+            src="https://open.spotify.com/embed/playlist/1UsWaX86AprNlNYXwYZOxB?utm_source=generator&si=4b1bfe8ce98f4554" 
+            width="100%" height="352" 
+            frameBorder="0" 
+            allowfullscreen="" 
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+            loading="lazy">
+            </iframe>
+
+        </div>
+
+        <p class="playlist-ending">
+            I hope you find a little piece of us
+            in every song. ♡
+        </p>
+
+    </div>
+
+</div>
+
+
+    </section>
+
+
+<!-- =================================
+     PAGE 5: DIGITAL SCRAPBOOK
+================================== -->
+
+<section id="scrapbookSection" class="page scrapbook-section" hidden>
+
+    <div class="scrapbook-heading">
+        <p class="subtitle">A JOURNEY THROUGH TIME ♡</p>
+        <h2>Our Little Memory Book</h2>
+        <p>From the little boy you were, to the amazing person you are today.</p>
+    </div>
+
+    <div class="scrapbook-book">
+
+        <!-- LEFT PAGE -->
+        <div class="scrap-page left-page">
+
+            <div class="paper-decoration top-note">
+                Once upon a time... ♡
+            </div>
+
+            <div class="photo-frame childhood-frame">
+                <img src="assets/foto kecil.jpeg"
+                     alt="A childhood memory with your parents">
+            </div>
+
+            <div class="tape tape-left"></div>
+
+            <div class="handwritten childhood-caption">
+                The little boy<br>
+                who had so much love around him.
+                <span>♡</span>
+            </div>
+
+            <div class="flower-decoration flower-left">✿</div>
+            <div class="teddy-decoration">🧸</div>
+
+            <p class="page-message">
+                A little boy who didn't know<br>
+                how beautiful his future could be.
+            </p>
+
+            <div class="vintage-clock">◷</div>
+
+            <div class="page-number">01</div>
+
+        </div>
+
+
+        <!-- RIGHT PAGE -->
+        <div class="scrap-page right-page">
+
+            <div class="paper-decoration top-note right-note">
+                Look at you now... ♡
+            </div>
+
+            <div class="crown-decoration">♕</div>
+
+            <div class="photo-frame present-frame">
+                <img src="assets/foto sekarang.jpeg" 
+                     alt="A photo of you today">
+            </div>
+
+            <div class="tape tape-right"></div>
+
+            <div class="quality-note">
+                <p>☑ Brave</p>
+                <p>☑ Kind</p>
+                <p>☑ Hardworking</p>
+                <p>☑ Amazing</p>
+            </div>
+
+            <div class="handwritten present-caption">
+                You've come so far.
+            </div>
+
+            <div class="flower-decoration flower-right">✿</div>
+
+            <div class="final-message">
+                <p>
+                    The little boy has grown into<br>
+                    someone who keeps going,<br>
+                    keeps learning, and keeps becoming better.
+                </p>
+
+                <h3>I'm so proud of you. ♡</h3>
+            </div>
+
+            <div class="page-number">02</div>
+
+        </div>
+
+    </div>
+
+    <p class="scrapbook-footer">
+        EVERY CHAPTER OF YOUR LIFE IS WORTH CELEBRATING ♡
+    </p>
+
+    
+    <div class="scrapbook-navigation">
+        <button id="backToGiftsButton" class="secondary-button">
+            ← Back to Mystery Boxes
+        </button>
+
+        <button id="continueToLastPageButton" class="start-button">
+            Continue to My Last Secret ♡ →
+        </button>
+    </div>
+
+
+</section>
+
+
+<!-- LAST PAGE -->
+<section id="lastPageSection" class="page-section" hidden>
+  <div class="last-page-container">
+
+    <p class="last-page-label">A LITTLE SECRET FOR YOU</p>
+
+    <div id="lastIntro" class="last-page-content">
+      <span class="last-page-star">✦</span>
+      <h1>There's One More Thing</h1>
+      <p>
+        Apa yaaaaa next page kali ini wkwkwk
+      </p>
+
+      <button id="revealSecretButton" class="gold-button">
+        kepo ♡
+      </button>
+    </div>
+
+    <div id="lastReveal" class="last-page-content" hidden>
+      <span class="last-page-star">♡</span>
+      <h1> Daily Month Report</h1>
+      <p>
+       Inget kan waktu itu aku mau laporan pas dihari ulang tahun, dan kebetulan kamu juga mintainnya yakaann hahaha
+      </p>
+      <p>
+        Sooooo, laporannya kali ini disini dulu yaa hehehe
+      </p>
+      <p>
+        Jujur, ini bukan laporan spesial tapi sama kayak laporan laporan bulan lalu aja. Aku cuma mau jujur aku masih belum siap sama yang namanya hubungan.
+        Buat perasaan aku ke kamu? Hmmmm menurut ak perasaan aku belum berubah sejauh ini, sama kayak sebelum sebelumnya yang ngaggep kamu adek aku but i dont look u like Tyas ive ever know in junior high school hehe.
+        Tapi aku udah ngerasa bersyukur banget ketemu kamu, aku sadar effort kamu buat aku itu ga main main, kamu yang selalu ngikutin apa maunya aku, selalu ngederingin aku, selalu nurut sama aku, selalu ngalah kalo sama aku, selalu bisa jaga aku, mengedepankan aku, bahkan jadi dewasa disaat aku lagi butuh dibimbing.
+        Aku tau perjuangan kamu buat aku selama ini ga mudah, makasih banyak ya. Aku sadar kok kamu udah sejatuh cinta itu sama aku, udah sesayang itu sama aku, udah seserius itu sama aku. Maaf ya kalo selama ini aku masih belum bisa percaya sama keseriusan kamu, sekali lagi aku minta maaf. Maaf juga udah sering nyakitin kamu.
+        But, for the special day aku harap hubungan kita baik baik aja kedepannya ntah gimana pun endingnya  dan aku harap kita sama sama bisa nerima semua itu, ntah keadaan, situasi, perasaan dan lain lain. Karna apapun endingnya, itu semua udah rencana allah dan aku yakin itu semua bakal indah.
+        Makasih dan maaf buat semuanya ya sayang, maaf aku belum bisa nerima perasaan kamu, makasih udah nerima aku apa adanya.
+      </p>
+      <p class="last-page-highlight">
+      Maybe for the special day i will say "Love you sayang ♡"
+      </p>
+
+      <button id="apologyButton" class="gold-button">
+        Apa lagi yaaa
+      </button>
+    </div>
+
+    <div id="lastApology" class="last-page-content" hidden>
+      <span class="last-page-star">✧</span>
+      <h1>Prikitiw</h1>
+      <p>
+        I'm sorry for the little prank.
+        I hope you didn't feel ignored or think
+        that I didn't want to spend time with you.
+      </p>
+      <p>
+        I was just secretly looking forward to midnight,
+        because I wanted to surprise you in my own little way.
+      </p>
+      <p>
+        I hope this small surprise makes you smile.
+        You deserve to feel celebrated today.
+      </p>
+
+      <button id="birthdayButton" class="gold-button">
+        Last Thing ♡
+      </button>
+    </div>
+
+    <div id="lastBirthday" class="last-page-content" hidden>
+      <span class="last-page-star">✦ ♡ ✦</span>
+      <p class="last-page-label">DECEMBER 16TH</p>
+      <h1>Happy 20th Birthday, Clingy Boy!</h1>
+      <p>
+        Here's to another year of growing, learning,
+        laughing, and making beautiful memories.
+      </p>
+      <p>
+        I hope life treats you gently.
+        May this new chapter bring you happiness,
+        peace, and everything your heart has been wishing for.
+      </p>
+      <p class="last-page-highlight">
+        I'm so glad you're here
+      </p>
+
+      <div class="last-page-footer">
+        MADE WITH LOVE, JUST FOR YOU ♡
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+</body>
+</html>

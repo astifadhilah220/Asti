@@ -1,0 +1,1400 @@
+
+/* ==========================================
+   ASTERIA - BIRTHDAY SURPRISE
+   ELEGANT BLACK & GOLD
+========================================== */
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   COMMON PAGE
+========================================== */
+
+.page {
+    min-height: 100vh;
+    width: 100%;
+    padding: 60px 20px;
+    background:
+        radial-gradient(
+            circle at center,
+            #29200e 0%,
+            #100d08 40%,
+            #080808 80%
+        );
+    animation: fadeIn 0.8s ease;
+}
+
+.subtitle {
+    color: #c9a45c;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.gold-line {
+    width: 70px;
+    height: 1px;
+    background: #c9a45c;
+    margin: 0 auto 30px;
+}
+
+/* ==========================================
+   WELCOME PAGE
+========================================== */
+
+.welcome-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.welcome-content {
+    width: 100%;
+    max-width: 750px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 8vw, 80px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.recipient-name {
+    display: block;
+    color: #d6b36a;
+    font-style: italic;
+}
+
+.welcome-message {
+    color: #d0d0d0;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.small-message {
+    color: #a99a7b;
+    font-size: 12px;
+    margin-bottom: 35px;
+}
+
+.footer-text {
+    margin-top: 65px;
+    color: #776747;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.start-button {
+    background: #c9a45c;
+    color: #080808;
+    border: 1px solid #c9a45c;
+    padding: 15px 35px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.start-button span {
+    margin-left: 12px;
+}
+
+.start-button:hover:not(:disabled) {
+    background: transparent;
+    color: #d6b36a;
+    transform: translateY(-3px);
+}
+
+.start-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.secondary-button {
+    background: transparent;
+    color: #d6b36a;
+    border: 1px solid #80683c;
+    padding: 15px 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.secondary-button:hover {
+    background: rgba(201, 164, 92, 0.12);
+    border-color: #d6b36a;
+    transform: translateY(-3px);
+}
+
+/* ==========================================
+   MUSIC BUTTON
+========================================== */
+
+.music-button {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 100;
+    background: transparent;
+    color: #d6b36a;
+    border: 1px solid #8d713d;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    background: #c9a45c;
+    color: #080808;
+}
+
+/* ==========================================
+   QUIZ PAGE
+========================================== */
+
+.quiz-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.quiz-content {
+    width: 100%;
+    max-width: 900px;
+}
+
+.quiz-content h2,
+.gift-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: 500;
+    color: #d6b36a;
+    margin-bottom: 15px;
+}
+
+.quiz-description,
+.gift-description {
+    color: #c5c5c5;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 40px;
+}
+
+.quiz-card {
+    width: 100%;
+    padding: 50px 35px;
+    border: 1px solid #80683c;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.question-number {
+    color: #c9a45c;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+.quiz-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(25px, 4vw, 36px);
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+/* ANSWER OPTIONS */
+
+#answerOptions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+#answerOptions button.answer-option {
+    display: block;
+    width: 100%;
+    min-height: 55px;
+    padding: 16px 22px;
+    margin: 0;
+    background: #17140f;
+    color: #e8d9b8;
+    border: 1px solid #80683c;
+    border-radius: 7px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#answerOptions button.answer-option:hover:not(:disabled) {
+    background: #302617;
+    border-color: #d6b36a;
+    color: #e5c77d;
+    transform: translateX(5px);
+}
+
+#answerOptions button.answer-option.selected {
+    background: #382c19;
+    border: 2px solid #d6b36a;
+    color: #f0d28b;
+}
+
+#answerOptions button.answer-option:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+/* ANSWER FEEDBACK */
+
+.answer-feedback {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.answer-feedback.correct {
+    background: rgba(46, 125, 50, 0.15);
+    border: 1px solid #4caf50;
+    color: #8bd48e;
+}
+
+.answer-feedback.wrong {
+    background: rgba(180, 50, 50, 0.15);
+    border: 1px solid #c65c5c;
+    color: #f19b9b;
+}
+
+#nextQuestionButton {
+    margin-left: 8px;
+}
+
+/* ==========================================
+   QUIZ RESULT
+========================================== */
+
+.result-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.result-card {
+    width: 100%;
+    max-width: 850px;
+    padding: 55px 35px;
+    border: 1px solid #80683c;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.result-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #d6b36a;
+    font-size: clamp(38px, 6vw, 55px);
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.final-score {
+    color: #f0d9a8;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.result-message {
+    color: #a99a7b;
+    font-size: 13px;
+    margin-bottom: 50px;
+}
+
+.result-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================
+   MYSTERY GIFT PAGE
+========================================== */
+
+.gift-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.gift-content {
+    width: 100%;
+    max-width: 1050px;
+}
+
+.gift-content h2 {
+    margin-bottom: 15px;
+}
+
+.gift-description {
+    max-width: 600px;
+    margin: 0 auto 55px;
+}
+
+/* GIFT GRID */
+
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    margin: 0 auto 50px;
+}
+
+.gift-box {
+    position: relative;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 30px 15px;
+    background: linear-gradient(
+        145deg,
+        #241c10,
+        #100d08
+    );
+    border: 1px solid #80683c;
+    border-radius: 10px;
+    color: #e8d9b8;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    overflow: hidden;
+}
+
+.gift-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 100%;
+    background: rgba(214, 179, 106, 0.18);
+}
+
+.gift-box::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba(214, 179, 106, 0.18);
+}
+
+.gift-box:hover {
+    transform: translateY(-10px);
+    border-color: #d6b36a;
+    background: linear-gradient(
+        145deg,
+        #382b17,
+        #171108
+    );
+    box-shadow: 0 15px 35px rgba(201, 164, 92, 0.12);
+}
+
+.gift-box.opened {
+    border: 2px solid #d6b36a;
+    background: linear-gradient(
+        145deg,
+        #382b17,
+        #171108
+    );
+}
+
+.box-number {
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    color: #a88a4e;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.gift-icon {
+    position: relative;
+    z-index: 1;
+    font-size: 65px;
+    filter: drop-shadow(
+        0 5px 10px rgba(0, 0, 0, 0.5)
+    );
+    transition: transform 0.4s ease;
+}
+
+.gift-box:hover .gift-icon {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.gift-label {
+    position: relative;
+    z-index: 1;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    color: #d6b36a;
+}
+
+.gift-hint {
+    position: relative;
+    z-index: 1;
+    color: #a99a7b;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* GIFT REVEAL */
+
+.gift-reveal {
+    width: 100%;
+    max-width: 750px;
+    margin: 50px auto 20px;
+    padding: 45px 30px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid #d6b36a;
+    border-radius: 10px;
+    animation: revealGift 0.7s ease;
+}
+
+.gift-reveal h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 500;
+    color: #d6b36a;
+    margin-bottom: 20px;
+}
+
+#giftDescription {
+    color: #e8d9b8;
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.gift-footer {
+    margin-top: 50px;
+    color: #80683c;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+/* ==========================================
+   SPOTIFY PLAYLIST
+========================================== */
+
+.playlist-section {
+    width: 100%;
+    max-width: 600px;
+    margin: 40px auto 20px;
+    text-align: center;
+    padding: 15px;
+}
+
+.playlist-subtitle {
+    color: #c9a45c;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.playlist-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #d6b36a;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.playlist-section p {
+    color: #c5b99f;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.spotify-container {
+    width: 100%;
+    margin: 30px auto;
+    border: 1px solid #80683c;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.spotify-container iframe {
+    display: block;
+    width: 100%;
+    border: none;
+}
+
+.playlist-section .playlist-ending {
+    color: #d6b36a;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    margin-top: 25px;
+    font-size: 18px;
+}
+
+/* ==========================================
+   DIGITAL SCRAPBOOK
+   VINTAGE OPEN BOOK DESIGN
+========================================== */
+
+.scrapbook-section {
+    min-height: 100vh;
+    width: 100%;
+    padding: 65px 25px;
+    text-align: center;
+    background:
+        radial-gradient(
+            circle at center,
+            #352416 0%,
+            #1a100b 55%,
+            #080808 100%
+        );
+}
+
+/* SCRAPBOOK HEADING */
+
+.scrapbook-heading {
+    margin-bottom: 45px;
+}
+
+.scrapbook-heading .subtitle {
+    color: #c9a45c;
+}
+
+.scrapbook-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 500;
+    color: #e0bd82;
+    margin: 15px 0;
+}
+
+.scrapbook-heading > p:last-child {
+    color: #d2bd9e;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* OPEN BOOK */
+
+.scrapbook-book {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 1150px;
+    min-height: 650px;
+    margin: 35px auto;
+    padding: 12px;
+    gap: 5px;
+    background: #795333;
+    border: 1px solid #a47c50;
+    border-radius: 7px;
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.6),
+        0 0 30px rgba(201,164,92,.08);
+}
+
+/* BOOK SPINE */
+
+.scrapbook-book::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 50%;
+    width: 5px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to right,
+        #8a6039,
+        #d0a875,
+        #8a6039
+    );
+    z-index: 5;
+}
+
+/* EACH PAGE */
+
+.scrap-page {
+    position: relative;
+    min-width: 0;
+    min-height: 650px;
+    overflow: hidden;
+    padding: 30px 25px;
+    color: #49301d;
+    background-color: #e7cba5;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 30px,
+            rgba(100,65,35,.08) 31px
+        );
+    border: 5px solid #c6a276;
+}
+
+.left-page {
+    border-radius: 5px 0 0 5px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.2),
+            transparent 50%
+        ),
+        #e7cba5;
+}
+
+.right-page {
+    border-radius: 0 5px 5px 0;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.15),
+            transparent 50%
+        ),
+        #dfbd91;
+}
+
+/* PAPER TEXTURE */
+
+.scrap-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 28px,
+            rgba(95,65,35,.07) 29px
+        );
+    opacity: .5;
+}
+
+/* PAPER NOTES */
+
+.paper-decoration {
+    position: relative;
+    z-index: 4;
+    display: inline-block;
+    padding: 15px 22px;
+    background: #f3ddbb;
+    color: #54351e;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(19px, 2.2vw, 27px);
+    transform: rotate(-5deg);
+    box-shadow: 2px 5px 12px rgba(0,0,0,.2);
+}
+
+.top-note {
+    margin-bottom: 15px;
+}
+
+.right-note {
+    transform: rotate(-7deg);
+}
+
+/* PHOTO FRAMES */
+
+.photo-frame {
+    position: relative;
+    z-index: 2;
+    padding: 12px 12px 25px;
+    background: #fff0d9;
+    border: 1px solid #d1b28c;
+    box-shadow: 0 8px 20px rgba(0,0,0,.3);
+}
+
+.childhood-frame {
+    width: 90%;
+    margin: 20px auto;
+    transform: rotate(-3deg);
+}
+
+.present-frame {
+    width: 86%;
+    margin: 20px auto;
+    transform: rotate(3deg);
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    object-position: center 40%;
+    border: 1px solid rgba(100,65,35,.15);
+}
+
+/* TAPE */
+
+.tape {
+    position: absolute;
+    z-index: 5;
+    width: 100px;
+    height: 27px;
+    background: rgba(190,155,105,.65);
+    box-shadow: 0 2px 5px rgba(0,0,0,.1);
+}
+
+.tape-left {
+    top: 150px;
+    right: 20px;
+    transform: rotate(8deg);
+}
+
+.tape-right {
+    top: 155px;
+    left: 20px;
+    transform: rotate(-30deg);
+}
+
+/* HANDWRITTEN CAPTIONS */
+
+.handwritten {
+    position: relative;
+    z-index: 3;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 25px;
+    font-weight: 600;
+    color: #422b1b;
+}
+
+.childhood-caption {
+    margin: 20px 0;
+    transform: rotate(-3deg);
+}
+
+.childhood-caption span {
+    color: #7d3827;
+    font-size: 30px;
+}
+
+.present-caption {
+    position: absolute;
+    z-index: 6;
+    right: 15px;
+    bottom: 200px;
+    padding: 12px 18px;
+    background: #f1d6ad;
+    transform: rotate(-6deg);
+}
+
+/* DECORATIONS */
+
+.flower-decoration {
+    position: absolute;
+    z-index: 3;
+    color: #936b42;
+    font-size: 55px;
+    opacity: .85;
+}
+
+.flower-left {
+    left: 8px;
+    top: 280px;
+}
+
+.flower-right {
+    right: 8px;
+    top: 180px;
+}
+
+.teddy-decoration {
+    position: absolute;
+    left: 15px;
+    bottom: 80px;
+    font-size: 60px;
+}
+
+.vintage-clock {
+    position: absolute;
+    right: 15px;
+    bottom: 60px;
+    width: 85px;
+    height: 85px;
+    border: 5px double #8b623c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    color: #795331;
+}
+
+.crown-decoration {
+    position: absolute;
+    z-index: 3;
+    top: 25px;
+    right: 35px;
+    font-size: 42px;
+    color: #6d4728;
+}
+
+/* CHECKLIST */
+
+.quality-note {
+    position: absolute;
+    z-index: 5;
+    left: 15px;
+    bottom: 180px;
+    padding: 12px 16px;
+    background: #f1d6ad;
+    color: #49301d;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    text-align: left;
+    line-height: 1.5;
+    transform: rotate(-6deg);
+    box-shadow: 2px 5px 10px rgba(0,0,0,.15);
+}
+
+/* LEFT PAGE MESSAGE */
+
+.page-message {
+    position: relative;
+    z-index: 3;
+    margin-top: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.5;
+    color: #49301d;
+}
+
+/* RIGHT PAGE ENDING */
+
+.final-message {
+    position: absolute;
+    z-index: 3;
+    bottom: 25px;
+    left: 5%;
+    width: 90%;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.5;
+    color: #49301d;
+}
+
+.final-message h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-style: italic;
+    margin-top: 12px;
+    color: #6d4329;
+}
+
+/* PAGE NUMBER */
+
+.page-number {
+    position: absolute;
+    bottom: 12px;
+    right: 20px;
+    font-size: 11px;
+    color: #795b3c;
+}
+
+/* SCRAPBOOK FOOTER */
+
+.scrapbook-footer {
+    color: #b89a69;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin: 35px 0 20px;
+}
+
+/* SCRAPBOOK NAVIGATION */
+
+.scrapbook-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+#backToGiftsButton {
+    margin-top: 10px;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes revealGift {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes lastPageFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+
+    .scrapbook-book {
+        max-width: 750px;
+    }
+
+    .scrap-page {
+        padding: 25px 15px;
+    }
+
+    .photo-frame img {
+        height: 230px;
+    }
+
+    .quality-note {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .handwritten {
+        font-size: 21px;
+    }
+
+    .present-caption {
+        font-size: 19px;
+    }
+
+    .final-message {
+        font-size: 16px;
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .page {
+        padding: 80px 18px 40px;
+    }
+
+    .subtitle {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .welcome-message {
+        font-size: 12px;
+    }
+
+    .small-message {
+        font-size: 11px;
+    }
+
+    .music-button {
+        top: 15px;
+        right: 15px;
+        padding: 8px 12px;
+        font-size: 10px;
+    }
+
+    /* QUIZ */
+
+    .quiz-card {
+        padding: 30px 18px;
+    }
+
+    #answerOptions {
+        max-width: 100%;
+    }
+
+    #answerOptions button.answer-option {
+        min-height: 50px;
+        padding: 14px 16px;
+        font-size: 12px;
+    }
+
+    /* RESULT */
+
+    .final-score {
+        font-size: 15px;
+    }
+
+    .result-card {
+        padding: 40px 20px;
+    }
+
+    .result-buttons {
+        flex-direction: column;
+    }
+
+    .result-buttons button {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    /* GIFT BOX */
+
+    .gift-grid {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+        gap: 20px;
+    }
+
+    .gift-box {
+        min-height: 210px;
+    }
+
+    .gift-icon {
+        font-size: 55px;
+    }
+
+    .gift-reveal {
+        padding: 35px 20px;
+    }
+
+    .gift-reveal h3 {
+        font-size: 30px;
+    }
+
+    #giftDescription {
+        font-size: 12px;
+    }
+
+    /* SPOTIFY */
+
+    .playlist-section {
+        padding: 10px;
+    }
+
+    .playlist-section h2 {
+        font-size: 32px;
+    }
+
+    /* SCRAPBOOK */
+
+    .scrapbook-section {
+        padding: 40px 12px;
+    }
+
+    .scrapbook-heading {
+        margin-bottom: 30px;
+    }
+
+    .scrapbook-book {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        gap: 10px;
+        padding: 9px;
+    }
+
+    .scrapbook-book::after {
+        display: none;
+    }
+
+    .scrap-page {
+        min-height: 600px;
+        border-radius: 5px;
+        padding: 25px 15px;
+    }
+
+    .photo-frame img {
+        height: 250px;
+    }
+
+    .childhood-frame,
+    .present-frame {
+        width: 88%;
+    }
+
+    .paper-decoration {
+        font-size: 23px;
+    }
+
+    .handwritten {
+        font-size: 22px;
+    }
+
+    .quality-note {
+        font-size: 17px;
+    }
+
+    .final-message {
+        font-size: 16px;
+    }
+
+    .final-message h3 {
+        font-size: 24px;
+    }
+
+    .present-caption {
+        font-size: 20px;
+    }
+
+    .scrapbook-footer {
+        font-size: 9px;
+        line-height: 2;
+    }
+
+    /* LAST PAGE */
+
+    .last-page-section {
+        padding: 80px 18px 40px;
+    }
+
+    .last-page-container {
+        padding: 30px 10px;
+    }
+
+    .last-page-content p {
+        font-size: 0.92rem;
+    }
+
+    .gold-button {
+        font-size: 0.82rem;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+    .scrap-page {
+        min-height: 570px;
+        padding: 20px 10px;
+    }
+
+    .photo-frame img {
+        height: 210px;
+    }
+
+    .paper-decoration {
+        font-size: 19px;
+        padding: 12px 15px;
+    }
+
+    .handwritten {
+        font-size: 19px;
+    }
+
+    .quality-note {
+        font-size: 15px;
+    }
+
+    .teddy-decoration {
+        font-size: 45px;
+    }
+
+    .vintage-clock {
+        width: 65px;
+        height: 65px;
+        font-size: 42px;
+    }
+
+    .final-message {
+        font-size: 14px;
+    }
+
+    .final-message h3 {
+        font-size: 21px;
+    }
+}
+
+/* ==========================================
+   LAST PAGE
+========================================== */
+
+.last-page-section {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    background:
+        radial-gradient(
+            circle at center,
+            #29200e 0%,
+            #100d08 40%,
+            #080808 80%
+        );
+    animation: fadeIn 0.8s ease;
+}
+
+.last-page-container {
+    min-height: 80vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    text-align: center;
+    color: #f5ead5;
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(170, 130, 65, 0.12),
+            transparent 65%
+        );
+}
+
+.last-page-content {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    animation: lastPageFade 0.8s ease;
+}
+
+.last-page-content h1 {
+    color: #d8b875;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.last-page-content p {
+    color: #e4dac8;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    line-height: 1.9;
+    margin: 16px auto;
+    max-width: 560px;
+}
+
+.last-page-label {
+    color: #b99a60 !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.last-page-star {
+    display: block;
+    color: #d8b875;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.last-page-highlight {
+    color: #d8b875 !important;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 1.2rem !important;
+    font-style: italic;
+    margin-top: 25px !important;
+}
+
+.gold-button {
+    margin-top: 25px;
+    padding: 13px 28px;
+    border: 1px solid #c6a15e;
+    border-radius: 30px;
+    background: transparent;
+    color: #e6c98e;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.gold-button:hover {
+    background: #c6a15e;
+    color: #17130d;
+    box-shadow: 0 0 20px rgba(198, 161, 94, 0.25);
+}
+
+.last-page-footer {
+    margin-top: 45px;
+    color: #a88b59;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+}
